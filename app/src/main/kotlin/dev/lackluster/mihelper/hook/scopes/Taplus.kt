@@ -3,6 +3,7 @@ package dev.lackluster.mihelper.hook.scopes
 import dev.lackluster.mihelper.hook.base.BaseHooker
 import dev.lackluster.mihelper.hook.rules.taplus.CustomSearch
 import dev.lackluster.mihelper.hook.rules.taplus.ResourcesUtils
+import dev.lackluster.mihelper.hook.rules.shared.XiaomiBrowserRedirect
 import dev.lackluster.mihelper.hook.rules.taplus.XiaoAiIntegration
 
 object Taplus : BaseHooker() {
@@ -13,5 +14,6 @@ object Taplus : BaseHooker() {
         attach(ResourcesUtils)
         attach(CustomSearch)
         attach(XiaoAiIntegration)
+        attach(XiaomiBrowserRedirect)
     }
 }

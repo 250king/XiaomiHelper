@@ -143,6 +143,32 @@ fun SecurityCenterPage() {
             )
         }
         itemPreferenceGroup(
+            titleRes = R.string.ui_title_security_sim_activate,
+        ) {
+            val blockRoamingActivation = rememberPreferenceState(Preferences.SimActivate.DISABLE_ROAMING_ACTIVATION)
+            SwitchPreference(
+                key = Preferences.SimActivate.DISABLE_ROAMING_ACTIVATION,
+                title = stringResource(R.string.security_sim_activate_disable_roaming),
+                summary = stringResource(R.string.security_sim_activate_disable_roaming_tips),
+            )
+            AnimatedVisibility(blockRoamingActivation.value) {
+                SwitchPreference(
+                    key = Preferences.SimActivate.DISABLE_ROAMING_ACTIVATION_RADICAL,
+                    title = stringResource(R.string.security_sim_activate_disable_roaming_radical),
+                    summary = stringResource(R.string.security_sim_activate_disable_roaming_radical_tips),
+                )
+            }
+        }
+        itemPreferenceGroup(
+            titleRes = R.string.ui_title_security_passkey,
+        ) {
+            SwitchPreference(
+                key = Preferences.Passkey.FIX_HYPEROS_PASSKEY,
+                title = stringResource(R.string.security_passkey_fix),
+                summary = stringResource(R.string.security_passkey_fix_tips),
+            )
+        }
+        itemPreferenceGroup(
             titleRes = R.string.ui_title_security_mi_trust_service,
         ) {
             SwitchPreference(

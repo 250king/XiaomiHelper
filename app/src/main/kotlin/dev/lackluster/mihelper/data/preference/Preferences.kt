@@ -13,8 +13,6 @@ object Preferences {
         listOf(
             SystemUI.StatusBar.Font.FONT_PATH_DISPLAY.name,
             SystemUI.StatusBar.Font.FONT_PATH_ORIGINAL.name,
-            SystemUI.StatusBar.StackedMobile.FONT_PATH_DISPLAY.name,
-            SystemUI.StatusBar.StackedMobile.FONT_PATH_ORIGINAL.name,
         )
     }
 
@@ -33,6 +31,7 @@ object Preferences {
     }
 
     object Browser {
+        val REDIRECT_TO_DEFAULT_BROWSER = PreferenceKey("browser_redirect_default", false)
         val AD_BLOCKER = PreferenceKey("browser_ad_block", false)
         val SKIP_SPLASH = PreferenceKey("browser_skip_splash", false)
         val SYNC_USER_AGENT_METADATA = PreferenceKey("browser_sync_user_agent_metadata", false)
@@ -43,6 +42,10 @@ object Preferences {
         val DEBUG_MODE = PreferenceKey("browser_debug_mode", false)
         val SWITCH_ENV = PreferenceKey("browser_switch_env", false)
         val BLOCK_UPDATE = PreferenceKey("browser_no_update", false)
+    }
+
+    object CleanMaster {
+        val HIDE_UNINSTALLED_GROUPS = PreferenceKey("cleaner_hide_uninstalled_groups", true)
     }
 
     object Download {
@@ -190,6 +193,15 @@ object Preferences {
         val HIDE_LISTEN_COUNT = PreferenceKey("music_hide_listen_count", false)
     }
 
+    object Passkey {
+        val FIX_HYPEROS_PASSKEY = PreferenceKey("passkey_fix_hyperos", false)
+    }
+
+    object SimActivate {
+        val DISABLE_ROAMING_ACTIVATION = PreferenceKey("sim_activate_disable_roaming", false)
+        val DISABLE_ROAMING_ACTIVATION_RADICAL = PreferenceKey("sim_activate_disable_roaming_radical", false)
+    }
+
     object PackageInstaller {
         val REMOVE_ELEMENT = PreferenceKey("package_ad_block", false)
 //        val DISABLE_RISK_CHECK = PreferenceKey("package_skip_risk_check", false)
@@ -254,6 +266,8 @@ object Preferences {
         val DISABLE_FREEFORM_RESTRICT = PreferenceKey("android_freeform_restriction", false)
         val ALLOW_MORE_FREEFORM = PreferenceKey("android_freeform_allow_more", false)
         val DISABLE_FORCE_DARK_WHITELIST = PreferenceKey("android_dark_mode_all", false)
+        val ALLOW_SCREENSHOT = PreferenceKey("android_allow_screenshot", false)
+        val HIDE_CLIPBOARD_ACCESS_TOAST = PreferenceKey("android_hide_clipboard_access_toast", false)
     }
 
     object SystemUI {
@@ -273,6 +287,7 @@ object Preferences {
             val HIDE_CARRIER_ONE = PreferenceKey("systemui_ls_hide_carrier_one", false)
             val HIDE_CARRIER_TWO = PreferenceKey("systemui_ls_hide_carrier_two", false)
             val FORCE_COLOR_STATUS_BAR = PreferenceKey("systemui_ls_force_color_status_bar", 0)
+            val HIDE_BLE_UNLOCK_TOAST = PreferenceKey("systemui_ls_hide_ble_unlock_toast", false)
         }
 
         object NotifCenter {
@@ -479,48 +494,14 @@ object Preferences {
                 val NET_SPEED_SCALE = PreferenceKey("icon_tuner_net_speed_scale", 1.0f)
             }
 
-            object StackedMobile {
+            object DualRowSignal {
+                // Reuse the former stacked-mobile switch key so existing users keep their choice.
                 val ENABLED = PreferenceKey("icon_tuner_stacked_enabled", false)
-
-                val STACKED_MOBILE_ICON = PreferenceKey("icon_tuner_slot_stacked_icon", 0)
-                val STACKED_MOBILE_TYPE = PreferenceKey("icon_tuner_slot_stacked_type", 0)
-                val SINGLE_MOBILE_SIM1 = PreferenceKey("icon_tuner_slot_single_sim1", 0)
-                val SINGLE_MOBILE_SIM2 = PreferenceKey("icon_tuner_slot_single_sim2", 0)
-
-                val SIGNAL_SVG_SINGLE = PreferenceKey("icon_tuner_stacked_icon_svg_single", 0)
-//                val SIGNAL_SVG_SINGLE_VAL = PreferenceKey("icon_tuner_stacked_icon_svg_single_val", Constants.STACKED_MOBILE_ICON_SINGLE_MIUI)
-                val SIGNAL_SVG_SINGLE_NAME = PreferenceKey("icon_tuner_stacked_icon_svg_single_name", "")
-                val SIGNAL_SVG_STACKED = PreferenceKey("icon_tuner_stacked_icon_svg_stacked", 0)
-//                val SIGNAL_SVG_STACKED_VAL = PreferenceKey("icon_tuner_stacked_icon_svg_stacked_val", Constants.STACKED_MOBILE_ICON_STACKED_MIUI)
-                val SIGNAL_SVG_STACKED_NAME = PreferenceKey("icon_tuner_stacked_icon_svg_stacked_name", "")
-                val SIGNAL_ALPHA_FG = PreferenceKey("icon_tuner_stacked_icon_alpha_fg", 1.0f)
-                val SIGNAL_ALPHA_BG = PreferenceKey("icon_tuner_stacked_icon_alpha_bg", 0.4f)
-                val SIGNAL_ALPHA_ERROR = PreferenceKey("icon_tuner_stacked_icon_alpha_error", 0.2f)
-                val SIGNAL_SCALE = PreferenceKey("icon_tuner_stacked_icon_scale", 1.0f)
-                val SINGLE_SIGNAL_WIDTH = PreferenceKey("icon_tuner_single_signal_width", -1.0f)
-                val STACKED_SIGNAL_WIDTH = PreferenceKey("icon_tuner_stacked_signal_width", -1.0f)
-                val SIGNAL_PADDING_START = PreferenceKey("icon_tuner_stacked_icon_padding_start", 0.0f)
-                val SIGNAL_PADDING_END = PreferenceKey("icon_tuner_stacked_icon_padding_end", 0.0f)
-
-                val TYPE_FONT_MODE = PreferenceKey("sb_font_stacked_type_font", 0)
-                val FONT_PATH_DISPLAY = PreferenceKey("sb_font_stacked_type_path_app", Constants.VARIABLE_FONT_DEFAULT_PATH)
-                val FONT_PATH_ORIGINAL = PreferenceKey("sb_font_stacked_type_path_real", Constants.VARIABLE_FONT_DEFAULT_PATH)
-                val TYPE_WIDTH_CONDENSED = PreferenceKey("sb_font_stacked_type_width_condensed", 80)
-
-                val LARGE_TYPE_HIDE_WHEN_DISCONNECT = PreferenceKey("icon_tuner_stacked_type_hide_disconnect", false)
-                val LARGE_TYPE_HIDE_WHEN_WIFI = PreferenceKey("icon_tuner_stacked_type_hide_wifi", false)
-                val LARGE_TYPE_SIZE = PreferenceKey("icon_tuner_stacked_type_size_val", 14.0f)
-                val LARGE_TYPE_FONT_WEIGHT = PreferenceKey("sb_font_stacked_type_single_weight", 400)
-                val LARGE_TYPE_WIDTH = PreferenceKey("icon_tuner_stacked_type_width", -1.0f)
-                val LARGE_TYPE_PADDING_START_VAL = PreferenceKey("icon_tuner_stacked_type_padding_left_val", 2.0f)
-                val LARGE_TYPE_PADDING_END_VAL = PreferenceKey("icon_tuner_stacked_type_padding_right_val", 2.0f)
-                val LARGE_TYPE_VERTICAL_OFFSET = PreferenceKey("icon_tuner_stacked_type_v_offset", 0.0f)
-
-                val SMALL_TYPE_SHOW_ON_STACKED = PreferenceKey("stacked_s_type_show_stacked", false)
-                val SMALL_TYPE_SHOW_ON_SINGLE = PreferenceKey("stacked_s_type_show_single", false)
-                val SMALL_TYPE_SHOW_ROAMING = PreferenceKey("stacked_s_type_roaming", false)
-                val SMALL_TYPE_SIZE = PreferenceKey("stacked_s_type_size", 7.159973f)
-                val SMALL_TYPE_FONT_WEIGHT = PreferenceKey("stacked_s_type_weight_val", 630)
+                val ICON_SIZE = PreferenceKey("statusbar_dual_row_signal_icon_size", 100)
+                val LEFT_MARGIN = PreferenceKey("statusbar_dual_row_signal_left_margin", 8)
+                val RIGHT_MARGIN = PreferenceKey("statusbar_dual_row_signal_right_margin", 8)
+                val VERTICAL_OFFSET = PreferenceKey("statusbar_dual_row_signal_vertical_offset", 40)
+                val ICON_STYLE = PreferenceKey("statusbar_dual_row_signal_icon_style", "")
             }
 
             object CustomWifi {

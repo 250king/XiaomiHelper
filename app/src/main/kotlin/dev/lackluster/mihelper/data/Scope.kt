@@ -2,8 +2,13 @@ package dev.lackluster.mihelper.data
 
 object Scope {
     const val AI_ENGINE = "com.xiaomi.aicr"
+    const val AI_ASSIST_VISION = "com.xiaomi.aiasst.vision"
     const val SYSTEM = "system"
     const val BROWSER = "com.android.browser"
+    const val CONTENT_CATCHER = "com.miui.contentcatcher"
+    const val MI_SHARE = "com.miui.mishare.connectivity"
+    const val SCANNER = "com.xiaomi.scanner"
+    const val SIM_ACTIVATE = "com.xiaomi.simactivate.service"
     const val DOWNLOAD = "com.android.providers.downloads"
     const val DOWNLOAD_UI = "com.android.providers.downloads.ui"
     const val FIND_DEVICE = "com.xiaomi.finddevice"
@@ -33,6 +38,8 @@ object Scope {
     const val TAPLUS = "com.miui.contentextension"
     const val THEMES = "com.android.thememanager"
     const val UPDATER = "com.android.updater"
+    const val XUNLEI = "com.xunlei.downloadprovider"
+    const val XUNLEI_PAN = "com.xunlei.downloadprovider.pan.lite"
 }
 
 object Version {

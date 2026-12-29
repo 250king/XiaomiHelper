@@ -12,4 +12,8 @@
     <color name="ic_battery_tint">@color/ic_stat_sys_tint_fg</color>
     <color name="miuix_notification_btn_bg">#14000000</color>
     <color name="miuix_notification_btn_fg">#99000000</color>
+    <color name="light_mode_icon_color_single_tone">#e6ffffff</color>
+    <color name="light_mode_icon_transparent_color_single_tone">#5cffffff</color>
+    <color name="dark_mode_icon_color_single_tone">#bf000000</color>
+    <color name="dark_mode_icon_transparent_color_single_tone">#4c000000</color>
 </resources>

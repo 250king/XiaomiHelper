@@ -41,30 +41,25 @@ object HideCellularIcon : BaseHooker() {
     override val supportsRuntimeToggle: Boolean = false
 
     private data class HideSimConfig(
-        private val prefEnableCustomCellularIcon: Boolean,
         private val prefHideSimOne: Boolean,
         private val prefHideSimTwo: Boolean,
         private val prefHideSimAuto: Boolean,
     ) {
         val effective: Boolean
-            get() = prefEnableCustomCellularIcon || prefHideSimOne || prefHideSimTwo || prefHideSimAuto
-
-        val hideAll: Boolean
-            get() = prefEnableCustomCellularIcon
+            get() = prefHideSimOne || prefHideSimTwo || prefHideSimAuto
 
         val hideSimAuto: Boolean
-            get() = !prefEnableCustomCellularIcon && prefHideSimAuto
+            get() = prefHideSimAuto
 
         val hideSimOne: Boolean
-            get() = prefEnableCustomCellularIcon || prefHideSimOne
+            get() = prefHideSimOne
 
         val hideSimTwo: Boolean
-            get() = prefEnableCustomCellularIcon || prefHideSimTwo
+            get() = prefHideSimTwo
 
         companion object {
             fun getCurrentConfig(): HideSimConfig {
                 return HideSimConfig(
-                    prefEnableCustomCellularIcon = Preferences.SystemUI.StatusBar.StackedMobile.ENABLED.get(),
                     prefHideSimOne = Preferences.SystemUI.StatusBar.IconDetail.HIDE_SIM_ONE.get(),
                     prefHideSimTwo = Preferences.SystemUI.StatusBar.IconDetail.HIDE_SIM_TWO.get(),
                     prefHideSimAuto = Preferences.SystemUI.StatusBar.IconDetail.HIDE_SIM_AUTO.get(),
@@ -92,11 +87,6 @@ object HideCellularIcon : BaseHooker() {
     private val clzMobileIconViewModel by "com.android.systemui.statusbar.pipeline.mobile.ui.viewmodel.MobileIconViewModel".lazyClassOrNull()
 
     override fun onInit() {
-        registerDisposeCleanup(
-            Preferences.SystemUI.StatusBar.StackedMobile.ENABLED.observe(false) {
-                checkState()
-            }
-        )
         registerDisposeCleanup(
             Preferences.SystemUI.StatusBar.IconDetail.HIDE_SIM_ONE.observe(false) {
                 checkState()
@@ -285,7 +275,6 @@ object HideCellularIcon : BaseHooker() {
         ) { oriVisible, defSubId, slot, config ->
             oriVisible && when {
                 !config.effective -> true
-                config.hideAll -> false
                 config.hideSimAuto -> defSubId == snapshot.subId
                 slot == -1 -> false
                 config.hideSimOne && slot == 0 -> false

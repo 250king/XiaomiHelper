@@ -32,12 +32,6 @@ enum class FontTarget(
         displayNameSpKey = Preferences.SystemUI.StatusBar.Font.FONT_PATH_DISPLAY,
         originalPathSpKey = Preferences.SystemUI.StatusBar.Font.FONT_PATH_ORIGINAL,
         targetFileName = Constants.REMOTE_FILE_STATUS_BAR_FONT
-    ),
-
-    STACKED_TYPE(
-        displayNameSpKey = Preferences.SystemUI.StatusBar.StackedMobile.FONT_PATH_DISPLAY,
-        originalPathSpKey = Preferences.SystemUI.StatusBar.StackedMobile.FONT_PATH_ORIGINAL,
-        targetFileName = Constants.REMOTE_FILE_STACKED_MOBILE_TYPE_FONT
     )
 }
 

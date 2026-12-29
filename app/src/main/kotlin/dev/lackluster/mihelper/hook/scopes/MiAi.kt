@@ -6,6 +6,7 @@ import dev.lackluster.mihelper.hook.rules.miai.CustomSearch
 import dev.lackluster.mihelper.hook.rules.miai.HideWatermark
 import dev.lackluster.mihelper.hook.rules.miai.RearScreenPin
 import dev.lackluster.mihelper.hook.rules.shared.FuckAIVS
+import dev.lackluster.mihelper.hook.rules.shared.XiaomiBrowserRedirect
 
 object MiAi : BaseHooker() {
     override val supportsHotReload: Boolean = true
@@ -20,5 +21,6 @@ object MiAi : BaseHooker() {
         attach(HideWatermark)
         attach(RearScreenPin)
         attach(fuckAIVS)
+        attach(XiaomiBrowserRedirect)
     }
 }

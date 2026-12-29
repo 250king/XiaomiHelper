@@ -15,10 +15,12 @@
         <item>com.duokan.phone.remotecontroller</item>
         <item>com.lbe.security.miui</item>
         <item>com.milink.service</item>
+        <item>com.miui.contentcatcher</item>
         <item>com.miui.contentextension</item>
 <!--        <item>com.miui.gallery</item>-->
         <item>com.miui.guardprovider</item>
         <item>com.miui.home</item>
+        <item>com.miui.mishare.connectivity</item>
 <!--        <item>com.miui.mediaeditor</item>-->
 <!--        <item>com.miui.mishare.connectivity</item>-->
         <item>com.miui.packageinstaller</item>
@@ -31,11 +33,17 @@
         <item>com.miui.voiceassist</item>
 <!--        <item>com.miui.weather2</item>-->
         <item>com.xiaomi.aicr</item>
+        <item>com.xiaomi.aiasst.vision</item>
 <!--        <item>com.xiaomi.joyose</item>-->
         <item>com.xiaomi.market</item>
         <item>com.xiaomi.mirror</item>
         <item>com.xiaomi.misettings</item>
+        <item>com.xiaomi.scanner</item>
+        <item>com.xiaomi.simactivate.service</item>
         <item>com.xiaomi.trustservice</item>
+        <item>com.xiaomi.type</item>
+        <item>com.xunlei.downloadprovider</item>
+        <item>com.xunlei.downloadprovider.pan.lite</item>
         <item>miui.systemui.plugin</item>
     </string-array>
 </resources>

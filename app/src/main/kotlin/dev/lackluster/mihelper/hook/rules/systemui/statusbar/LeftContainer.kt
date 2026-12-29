@@ -850,17 +850,6 @@ object LeftContainer : BaseHooker() {
                     IconSlots.COMPOUND_ICON_STUB
                 )
             }
-            if (!slotsList.contains(IconSlots.STACKED_MOBILE_ICON)) {
-                slotsList.addAll(
-                    slotsList.indexOf(IconSlots.MOBILE),
-                    listOf(
-                        IconSlots.STACKED_MOBILE_TYPE,
-                        IconSlots.STACKED_MOBILE_ICON,
-                        IconSlots.SINGLE_MOBILE_SIM1,
-                        IconSlots.SINGLE_MOBILE_SIM2,
-                    )
-                )
-            }
             if (!slotsList.contains(IconSlots.CUSTOM_WIFI_SIGNAL)) {
                 val wifiIndex = slotsList.indexOf(IconSlots.WIFI)
                 if (wifiIndex >= 0) {

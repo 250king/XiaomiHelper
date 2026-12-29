@@ -15,21 +15,13 @@ object StatusBarIconTint : BaseHooker() {
     override val supportsRuntimeToggle: Boolean = true
 
     @Volatile
-    private var enableCustomMobileIcon = false
-    @Volatile
     private var enableCustomWifiIcon = false
 
     override fun onInit() {
         registerDisposeCleanup(
-            Preferences.SystemUI.StatusBar.StackedMobile.ENABLED.observe {
-                enableCustomMobileIcon = it
-                updateSelfState(enableCustomMobileIcon || enableCustomWifiIcon)
-            }
-        )
-        registerDisposeCleanup(
             Preferences.SystemUI.StatusBar.CustomWifi.ENABLED.observe {
                 enableCustomWifiIcon = it
-                updateSelfState(enableCustomMobileIcon || enableCustomWifiIcon)
+                updateSelfState(enableCustomWifiIcon)
             }
         )
     }
@@ -57,10 +49,7 @@ object StatusBarIconTint : BaseHooker() {
                 val slot = fldSlot?.get(thisObject)
                 if (iconView == null || slot == null) return@hook result(ori)
                 when (slot) {
-                    Constants.IconSlots.STACKED_MOBILE_TYPE, Constants.IconSlots.STACKED_MOBILE_ICON,
-                    Constants.IconSlots.SINGLE_MOBILE_SIM1, Constants.IconSlots.SINGLE_MOBILE_SIM2,
-                    Constants.IconSlots.CUSTOM_WIFI_SIGNAL,
-                        -> {
+                    Constants.IconSlots.CUSTOM_WIFI_SIGNAL -> {
                         metGetTint?.invoke(
                             null,
                             getArg(0),

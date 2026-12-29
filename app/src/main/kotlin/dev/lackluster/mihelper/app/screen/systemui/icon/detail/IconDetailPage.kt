@@ -25,22 +25,21 @@ import dev.lackluster.hyperx.ui.dialog.LoadingDialog
 import dev.lackluster.hyperx.ui.layout.HyperXPage
 import dev.lackluster.hyperx.ui.layout.TabRow
 import dev.lackluster.hyperx.ui.preference.SwitchPreference
+import dev.lackluster.hyperx.ui.preference.core.rememberPreferenceState
 import dev.lackluster.hyperx.ui.preference.itemPreferenceGroup
 import dev.lackluster.mihelper.R
 import dev.lackluster.mihelper.app.component.RebootActionItem
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.BatteryIcon
-import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.CustomSignalIcon
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.CustomWifiSignalIcon
+import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.DualRowSignalPreviewIcon
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.MobileIcons
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.NetworkSpeedIcon
-import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.StandaloneTypeIcon
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.component.WifiIcon
-import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.StackedMobileAction
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.batteryTabContent
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.customWifiTabContent
+import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.dualRowSignalTabContent
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.mobileTabContent
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.netSpeedTabContent
-import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.stackedMobileTabContent
 import dev.lackluster.mihelper.app.screen.systemui.icon.detail.tabs.wlanTabContent
 import dev.lackluster.mihelper.data.Constants.BatteryIndicator.STYLE_TEXT_IN
 import dev.lackluster.mihelper.data.Constants.BatteryIndicator.STYLE_TEXT_OUT
@@ -51,7 +50,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun IconDetailPage(
     viewModel: IconDetailViewModel = koinViewModel(),
-    stackedVM: StackedMobileViewModel = koinViewModel(),
     customWifiVM: CustomWifiViewModel = koinViewModel(),
 ) {
     val hapticFeedback = LocalHapticFeedback.current
@@ -60,13 +58,6 @@ fun IconDetailPage(
     val selectedTab = pageUiState.selectedTab
     val tabs = IconTab.entries
 
-    val svgUiState by stackedVM.screenState.collectAsState()
-    val fontUpdateTrigger by stackedVM.fontUpdateTrigger.collectAsState()
-    val stackedPictures by stackedVM.stackedPictures.collectAsState()
-    val singlePictures by stackedVM.singlePictures.collectAsState()
-    val stackedState by stackedVM.configState.collectAsState()
-    val singleAnchor by stackedVM.singleAnchor.collectAsState()
-    val stackedAnchor by stackedVM.stackedAnchor.collectAsState()
     val customWifiUiState by customWifiVM.screenState.collectAsState()
     val customWifiState by customWifiVM.configState.collectAsState()
     val customWifiPictures by customWifiVM.pictures.collectAsState()
@@ -77,45 +68,14 @@ fun IconDetailPage(
     val batteryState by viewModel.batteryState.collectAsState()
     val netSpeedState by viewModel.netSpeedState.collectAsState()
 
-    val isAnyLoading = svgUiState.isLoading || customWifiUiState.isLoading || pageUiState.isLoading
-    val currentErrorMessage = svgUiState.errorDialogMessage
-        ?: customWifiUiState.errorDialogMessage
+    val dualRowSignalEnabled = rememberPreferenceState(Preferences.SystemUI.StatusBar.DualRowSignal.ENABLED)
+
+    val isAnyLoading = customWifiUiState.isLoading || pageUiState.isLoading
+    val currentErrorMessage = customWifiUiState.errorDialogMessage
         ?: pageUiState.errorDialogMessage
 
-    val singleSvgLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let { stackedVM.handleSvgFileUri(it, isStacked = false) }
-    }
-    val stackedSvgLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let { stackedVM.handleSvgFileUri(it, isStacked = true) }
-    }
     val customWifiSvgLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(customWifiVM::handleSvgFileUri)
-    }
-    val fontPickerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            stackedVM.importFontFromUri(uri)
-        }
-    }
-
-    val onAction: (StackedMobileAction) -> Unit = { action ->
-        when (action) {
-            is StackedMobileAction.ApplyManualPath -> {
-                if (action.path.isNotBlank()) stackedVM.applyFontFromPath(action.path)
-            }
-            StackedMobileAction.ImportLocalFont -> {
-                fontPickerLauncher.launch(arrayOf("font/ttf", "font/otf", "application/octet-stream"))
-            }
-            is StackedMobileAction.UpdateCustomTypeMap -> {
-                viewModel.validateAndUpdateCustomTypeMap(action.list)
-            }
-            is StackedMobileAction.ImportSVGFile -> {
-                if (action.isStacked) {
-                    stackedSvgLauncher.launch(arrayOf("*/*"))
-                } else {
-                    singleSvgLauncher.launch(arrayOf("*/*"))
-                }
-            }
-        }
     }
 
     HyperXPage(
@@ -147,23 +107,8 @@ fun IconDetailPage(
                             state = netSpeedState,
                             nativeTypefaceProvider = viewModel::getTypeface,
                         )
-                        if (stackedState.enabled) {
-                            CustomSignalIcon(
-                                picture = stackedPictures["4_4"],
-                                anchor = stackedAnchor,
-                                widthDp = stackedState.signal.stackedWidth,
-                                netType = if (stackedState.small.showOnStacked) "5GA" else "",
-                                state = stackedState,
-                                fontUpdateTrigger = fontUpdateTrigger,
-                                nativeTypefaceProvider = stackedVM::getTypeface
-                            )
-                            StandaloneTypeIcon(
-                                isVisible = !stackedState.large.hideWhenDisconnect,
-                                netType = "5GA",
-                                state = stackedState,
-                                fontUpdateTrigger = fontUpdateTrigger,
-                                typefaceProvider = stackedVM::getTypeface
-                            )
+                        if (dualRowSignalEnabled.value) {
+                            DualRowSignalPreviewIcon()
                         } else {
                             MobileIcons(
                                 mobileTypeText = "4G",
@@ -180,32 +125,8 @@ fun IconDetailPage(
                         )
                     }
                     Row {
-                        if (stackedState.enabled) {
-                            CustomSignalIcon(
-                                picture = singlePictures["4"],
-                                anchor = singleAnchor,
-                                widthDp = stackedState.signal.singleWidth,
-                                netType = if (stackedState.small.showOnSingle) "5GA" else "",
-                                state = stackedState,
-                                fontUpdateTrigger = fontUpdateTrigger,
-                                nativeTypefaceProvider = stackedVM::getTypeface
-                            )
-                            CustomSignalIcon(
-                                picture = singlePictures["4"],
-                                anchor = singleAnchor,
-                                widthDp = stackedState.signal.singleWidth,
-                                netType = if (stackedState.small.showOnSingle) (if (stackedState.small.showRoaming) "R4G" else "4G") else "",
-                                state = stackedState,
-                                fontUpdateTrigger = fontUpdateTrigger,
-                                nativeTypefaceProvider = stackedVM::getTypeface
-                            )
-                            StandaloneTypeIcon(
-                                isVisible = !stackedState.large.hideWhenWifi,
-                                netType = "5GA",
-                                state = stackedState,
-                                fontUpdateTrigger = fontUpdateTrigger,
-                                typefaceProvider = stackedVM::getTypeface
-                            )
+                        if (dualRowSignalEnabled.value) {
+                            DualRowSignalPreviewIcon()
                         } else {
                             MobileIcons(
                                 mobileTypeText = "4G",
@@ -253,12 +174,15 @@ fun IconDetailPage(
             visible = (selectedTab == IconTab.MOBILE)
         ) {
             SwitchPreference(
-                key = Preferences.SystemUI.StatusBar.StackedMobile.ENABLED,
-                icon = ImageIcon(R.drawable.ic_stat_sys_stacked_icon),
-                title = stringResource(R.string.icon_tuner_stacked_mobile),
-                summary = stringResource(R.string.icon_tuner_stacked_mobile_tips),
+                key = Preferences.SystemUI.StatusBar.DualRowSignal.ENABLED,
+                icon = ImageIcon(R.drawable.stat_sys_signal),
+                title = stringResource(R.string.systemui_dual_row_signal_enabled),
+                summary = stringResource(R.string.systemui_dual_row_signal_enabled_tips),
             )
         }
+        dualRowSignalTabContent(
+            isVisible = (selectedTab == IconTab.MOBILE && dualRowSignalEnabled.value),
+        )
         itemPreferenceGroup(
             key = "MOBILE_WLAN_SWITCH",
             visible = (selectedTab == IconTab.WLAN)
@@ -271,15 +195,9 @@ fun IconDetailPage(
             )
         }
         mobileTabContent(
-            isVisible = (selectedTab == IconTab.MOBILE && !stackedState.enabled),
+            isVisible = (selectedTab == IconTab.MOBILE && !dualRowSignalEnabled.value),
             mobileState = mobileState,
             validateAndUpdateCustomTypeMap = viewModel::validateAndUpdateCustomTypeMap,
-        )
-        stackedMobileTabContent(
-            isVisible = (selectedTab == IconTab.MOBILE && stackedState.enabled),
-            stackedState = stackedState,
-            mobileState = mobileState,
-            onAction = onAction
         )
         wlanTabContent(
             isVisible = (selectedTab == IconTab.WLAN && !customWifiState.enabled),
@@ -313,7 +231,6 @@ fun IconDetailPage(
         message = currentErrorMessage?.asString(),
         cancelable = false,
         onDismissRequest = {
-            stackedVM.dismissErrorDialog()
             customWifiVM.dismissErrorDialog()
             viewModel.dismissErrorDialog()
         },

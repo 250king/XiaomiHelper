@@ -4,6 +4,7 @@ import dev.lackluster.mihelper.hook.base.BaseHooker
 import dev.lackluster.mihelper.hook.rules.mitype.ChineseLowercase
 import dev.lackluster.mihelper.hook.rules.mitype.DisableSpaceVoice
 import dev.lackluster.mihelper.hook.rules.mitype.ResourcesUtils
+import dev.lackluster.mihelper.hook.rules.shared.XiaomiBrowserRedirect
 
 object MiType : BaseHooker() {
     override val supportsHotReload: Boolean = true
@@ -15,5 +16,6 @@ object MiType : BaseHooker() {
         attach(ResourcesUtils)
         attach(ChineseLowercase)
         attach(DisableSpaceVoice)
+        attach(XiaomiBrowserRedirect)
     }
 }

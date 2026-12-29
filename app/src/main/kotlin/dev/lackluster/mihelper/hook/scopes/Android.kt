@@ -3,9 +3,12 @@ package dev.lackluster.mihelper.hook.scopes
 import dev.lackluster.mihelper.hook.base.BaseHooker
 import dev.lackluster.mihelper.hook.nativebridge.NativeHomeBridge
 import dev.lackluster.mihelper.hook.rules.android.AllowMoreFreeform
+import dev.lackluster.mihelper.hook.rules.android.AllowScreenshot
 import dev.lackluster.mihelper.hook.rules.android.DarkModeForAll
 import dev.lackluster.mihelper.hook.rules.android.DisableWakePathChecker
 import dev.lackluster.mihelper.hook.rules.android.FontScale
+import dev.lackluster.mihelper.hook.rules.android.HideClipboardAccessToast
+import dev.lackluster.mihelper.hook.rules.android.PasskeySystemFix
 import dev.lackluster.mihelper.hook.rules.android.RemoveFreeformRestriction
 
 object Android : BaseHooker() {
@@ -19,5 +22,8 @@ object Android : BaseHooker() {
         attach(AllowMoreFreeform)
         attach(FontScale)
         attach(DisableWakePathChecker)
+        attach(AllowScreenshot)
+        attach(HideClipboardAccessToast)
+        attach(PasskeySystemFix)
     }
 }

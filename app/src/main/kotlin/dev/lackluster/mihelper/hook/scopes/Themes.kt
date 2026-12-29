@@ -1,6 +1,7 @@
 package dev.lackluster.mihelper.hook.scopes
 
 import dev.lackluster.mihelper.hook.base.BaseHooker
+import dev.lackluster.mihelper.hook.rules.shared.XiaomiBrowserRedirect
 import dev.lackluster.mihelper.hook.rules.themes.SkipSplash
 
 object Themes : BaseHooker() {
@@ -11,5 +12,6 @@ object Themes : BaseHooker() {
 
     override fun onInit() {
         attach(SkipSplash)
+        attach(XiaomiBrowserRedirect)
     }
 }

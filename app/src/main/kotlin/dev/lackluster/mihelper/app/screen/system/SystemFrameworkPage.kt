@@ -193,6 +193,16 @@ private fun SystemFrameworkPageContent(
                 title = stringResource(R.string.android_others_force_dark),
                 summary = stringResource(R.string.android_others_force_dark_tips),
             )
+            SwitchPreference(
+                key = Preferences.System.ALLOW_SCREENSHOT,
+                title = stringResource(R.string.android_others_allow_screenshot),
+                summary = stringResource(R.string.android_others_allow_screenshot_tips),
+            )
+            SwitchPreference(
+                key = Preferences.System.HIDE_CLIPBOARD_ACCESS_TOAST,
+                title = stringResource(R.string.android_others_hide_clipboard_access_toast),
+                summary = stringResource(R.string.android_others_hide_clipboard_access_toast_tips),
+            )
         }
     }
 }

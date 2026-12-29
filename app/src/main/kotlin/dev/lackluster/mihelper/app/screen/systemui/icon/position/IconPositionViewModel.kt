@@ -64,22 +64,6 @@ class IconPositionViewModel(
             )
         }
 
-        val stackedIcons = listOf(
-            Constants.IconSlots.SINGLE_MOBILE_SIM1,
-            Constants.IconSlots.SINGLE_MOBILE_SIM2,
-            Constants.IconSlots.STACKED_MOBILE_ICON,
-            Constants.IconSlots.STACKED_MOBILE_TYPE
-        )
-
-        var insertIndex = mutableList.indexOf(Constants.IconSlots.DEMO_MOBILE).coerceAtLeast(0) + 1
-
-        stackedIcons.forEach { icon ->
-            if (!mutableList.contains(icon)) {
-                mutableList.add(insertIndex, icon)
-            }
-            insertIndex = mutableList.indexOf(icon) + 1
-        }
-
         if (!mutableList.contains(Constants.IconSlots.CUSTOM_WIFI_SIGNAL)) {
             mutableList.add(
                 mutableList.indexOf(Constants.IconSlots.DEMO_WIFI).coerceAtLeast(0) + 1,

@@ -1,5 +1,6 @@
 package dev.lackluster.mihelper.app.screen.clean
 
+import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -74,16 +75,60 @@ fun CleanMasterPage() {
     )
 }
 
+private fun isPackageInstalled(context: Context, packageName: String): Boolean {
+    return runCatching {
+        context.packageManager.getApplicationInfo(packageName, 0)
+        true
+    }.getOrDefault(false)
+}
+
 @Composable
 private fun CleanMasterPageContent(
     isMarketFilterTabOn: Boolean,
     onAction: (CleanMasterUIAction) -> Unit
 ) {
+    val context = LocalContext.current
+    val hideUninstalledGroups = rememberPreferenceState(Preferences.CleanMaster.HIDE_UNINSTALLED_GROUPS)
+    val installedPackages = remember(context) {
+        buildSet {
+            listOf(
+                Scope.BROWSER,
+                Scope.DOWNLOAD,
+                Scope.DOWNLOAD_UI,
+                Scope.IN_CALL_UI,
+                Scope.FIND_DEVICE,
+                Scope.MARKET,
+                Scope.MI_LINK,
+                Scope.MMS,
+                Scope.MUSIC,
+                Scope.PACKAGE_INSTALLER,
+                Scope.REMOTE_CONTROLLER,
+                Scope.THEMES,
+            ).forEach { pkg ->
+                if (isPackageInstalled(context, pkg)) add(pkg)
+            }
+        }
+    }
+    fun groupVisible(vararg packages: String): Boolean {
+        return !hideUninstalledGroups.value || packages.any { it in installedPackages }
+    }
+
     HyperXPage(
         title = stringResource(R.string.page_cleaner)
     ) {
         itemPreferenceGroup(
+            titleRes = R.string.common_general,
+            position = ItemPosition.First
+        ) {
+            SwitchPreference(
+                key = Preferences.CleanMaster.HIDE_UNINSTALLED_GROUPS,
+                title = stringResource(R.string.cleaner_hide_uninstalled_groups),
+                summary = stringResource(R.string.cleaner_hide_uninstalled_groups_tips),
+            )
+        }
+        itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_browser,
+            visible = groupVisible(Scope.BROWSER),
         ) {
             AppRestartPreferenceItem(
                 packageName = Scope.BROWSER,
@@ -143,6 +188,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_download,
+            visible = groupVisible(Scope.DOWNLOAD_UI, Scope.DOWNLOAD),
         ) {
             SwitchPreference(
                 key = Preferences.DownloadUI.HIDE_XL,
@@ -155,6 +201,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_incallui,
+            visible = groupVisible(Scope.IN_CALL_UI),
         ) {
             SwitchPreference(
                 key = Preferences.InCallUI.HIDE_CRBT,
@@ -163,6 +210,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_find_device,
+            visible = groupVisible(Scope.FIND_DEVICE),
         ) {
             SwitchPreference(
                 key = Preferences.FindDevice.FUCK_AIVS,
@@ -172,6 +220,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_market,
+            visible = groupVisible(Scope.MARKET),
         ) {
             AppRestartPreferenceItem(
                 packageName = Scope.MARKET,
@@ -213,6 +262,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_milink,
+            visible = groupVisible(Scope.MI_LINK),
         ) {
             SwitchPreference(
                 key = Preferences.MiLink.FUCK_HPPLAY,
@@ -220,7 +270,8 @@ private fun CleanMasterPageContent(
             )
         }
         itemPreferenceGroup(
-            titleRes = R.string.ui_title_cleaner_mms
+            titleRes = R.string.ui_title_cleaner_mms,
+            visible = groupVisible(Scope.MMS),
         ) {
             SwitchPreference(
                 key = Preferences.MMS.AD_BLOCKER,
@@ -229,6 +280,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_music,
+            visible = groupVisible(Scope.MUSIC),
         ) {
             AppRestartPreferenceItem(
                 packageName = Scope.MUSIC,
@@ -286,6 +338,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_package,
+            visible = groupVisible(Scope.PACKAGE_INSTALLER),
         ) {
             AppRestartPreferenceItem(
                 packageName = Scope.PACKAGE_INSTALLER,
@@ -324,6 +377,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_remote,
+            visible = groupVisible(Scope.REMOTE_CONTROLLER),
         ) {
             SwitchPreference(
                 key = Preferences.RemoteController.AD_BLOCKER,
@@ -332,6 +386,7 @@ private fun CleanMasterPageContent(
         }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_themes,
+            visible = groupVisible(Scope.THEMES),
             position = ItemPosition.Last
         ) {
             SwitchPreference(

@@ -7,6 +7,7 @@ import dev.lackluster.mihelper.hook.rules.systemui.StatusBarActions
 import dev.lackluster.mihelper.hook.rules.systemui.StatusBarIconTint
 import dev.lackluster.mihelper.hook.rules.systemui.compat.CommonClassUtils
 import dev.lackluster.mihelper.hook.rules.systemui.lockscreen.CarrierLabelFontWeight
+import dev.lackluster.mihelper.hook.rules.systemui.lockscreen.DisableUnlockByBleToast
 import dev.lackluster.mihelper.hook.rules.systemui.lockscreen.ForceColorScheme
 import dev.lackluster.mihelper.hook.rules.systemui.lockscreen.HideZenView
 import dev.lackluster.mihelper.hook.rules.systemui.lockscreen.KeepNotification
@@ -17,7 +18,8 @@ import dev.lackluster.mihelper.hook.rules.systemui.media.CustomElement
 import dev.lackluster.mihelper.hook.rules.systemui.media.CustomLayout
 import dev.lackluster.mihelper.hook.rules.systemui.media.CustomProgressBar
 import dev.lackluster.mihelper.hook.rules.systemui.media.UnlockCustomAction
-import dev.lackluster.mihelper.hook.rules.systemui.mobile.StackedMobileIcon
+import dev.lackluster.mihelper.hook.rules.shared.XiaomiBrowserRedirect
+import dev.lackluster.mihelper.hook.rules.systemui.mobile.DualRowSignalHook
 import dev.lackluster.mihelper.hook.rules.systemui.notif.ExpandNotification
 import dev.lackluster.mihelper.hook.rules.systemui.notif.PinAppNotifications
 import dev.lackluster.mihelper.hook.rules.systemui.notif.NotifFreeform
@@ -58,6 +60,7 @@ object SystemUI : BaseHooker() {
         attach(StatusBarIconTint)
 
         attach(LockscreenDoubleTapToSleep)
+        attach(DisableUnlockByBleToast)
         attach(HideZenView)
         attach(KeepNotification)
         attach(LeftSideContainer)
@@ -92,7 +95,8 @@ object SystemUI : BaseHooker() {
         attach(MiuiClockFontWeight)
         attach(NetworkSpeed)
         attach(NotificationMaxNumber)
-        attach(StackedMobileIcon)
+        attach(DualRowSignalHook)
+        attach(XiaomiBrowserRedirect)
 //        attach(RegionSampling)
         attach(StatusBarTapGesture)
         attach(WifiIcon)

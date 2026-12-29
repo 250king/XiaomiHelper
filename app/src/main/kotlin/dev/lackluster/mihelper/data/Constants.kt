@@ -97,11 +97,6 @@ object Constants {
         const val COMPOUND_ICON_REAL_VIBRATE = "compound_volume_vibrate"
         const val COMPOUND_ICON_REAL_MUTE = "compound_volume_mute"
 
-        const val STACKED_MOBILE_ICON = "stacked_mobile_icon"
-        const val STACKED_MOBILE_TYPE = "stacked_mobile_type"
-        const val SINGLE_MOBILE_SIM1 = "single_mobile_sim1"
-        const val SINGLE_MOBILE_SIM2 = "single_mobile_sim2"
-
         const val CUSTOM_WIFI_SIGNAL = "custom_wifi_signal"
     }
 
@@ -111,8 +106,7 @@ object Constants {
         IconSlots.ALARM_CLOCK, "vpn", "ethernet", "handle_battery", "bluetooth", "bluetooth_handsfree_battery",
         IconSlots.HOTSPOT, "sound_box_group", "stereo", "sound_box_screen", "sound_box", "wireless_headset",
         "zen", "volume", "dist_compute", "camera", "glasses", "car", "tv", "pc", "pad", "phone",
-        "hd", "airplane", "mobile", IconSlots.DEMO_MOBILE, IconSlots.SINGLE_MOBILE_SIM1, IconSlots.SINGLE_MOBILE_SIM2,
-        IconSlots.STACKED_MOBILE_ICON, IconSlots.STACKED_MOBILE_TYPE, "no_sim",
+        "hd", "airplane", "mobile", IconSlots.DEMO_MOBILE, "no_sim",
         "wifi", IconSlots.DEMO_WIFI, IconSlots.CUSTOM_WIFI_SIGNAL
     )
 
@@ -123,8 +117,7 @@ object Constants {
         IconSlots.HOTSPOT, "sound_box_group", "stereo", "sound_box_screen", "sound_box", "wireless_headset",
         "zen", "volume", "dist_compute", "camera", "glasses", "car", "tv", "pc", "pad", "phone",
         "wifi", IconSlots.DEMO_WIFI, IconSlots.CUSTOM_WIFI_SIGNAL, "hd", "airplane", "mobile",
-        IconSlots.DEMO_MOBILE, IconSlots.SINGLE_MOBILE_SIM1, IconSlots.SINGLE_MOBILE_SIM2,
-        IconSlots.STACKED_MOBILE_ICON, IconSlots.STACKED_MOBILE_TYPE, "no_sim",
+        IconSlots.DEMO_MOBILE, "no_sim",
     )
 
 
@@ -311,26 +304,6 @@ object Constants {
             IconSlots.COMPOUND_ICON_STUB,
             R.drawable.ic_stat_sys_compound,
             R.string.icon_tuner_compound_icon
-        ),
-        IconSlots.STACKED_MOBILE_ICON to StatusBarIconSlotWrap(
-            IconSlots.STACKED_MOBILE_ICON,
-            R.drawable.ic_stat_sys_stacked_icon,
-            R.string.icon_tuner_stacked_mobile_icon
-        ),
-        IconSlots.STACKED_MOBILE_TYPE to StatusBarIconSlotWrap(
-            IconSlots.STACKED_MOBILE_TYPE,
-            R.drawable.ic_stat_sys_stacked_type,
-            R.string.ui_title_icon_detail_stacked_type
-        ),
-        IconSlots.SINGLE_MOBILE_SIM1 to StatusBarIconSlotWrap(
-            IconSlots.SINGLE_MOBILE_SIM1,
-            R.drawable.ic_stat_sys_single_sim1,
-            R.string.icon_tuner_single_mobile_sim1
-        ),
-        IconSlots.SINGLE_MOBILE_SIM2 to StatusBarIconSlotWrap(
-            IconSlots.SINGLE_MOBILE_SIM2,
-            R.drawable.ic_stat_sys_single_sim2,
-            R.string.icon_tuner_single_mobile_sim2
         ),
         IconSlots.CUSTOM_WIFI_SIGNAL to StatusBarIconSlotWrap(
             IconSlots.CUSTOM_WIFI_SIGNAL,

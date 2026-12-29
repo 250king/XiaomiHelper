@@ -165,6 +165,11 @@ private fun SystemUIPageContent(
                 summary = stringResource(R.string.systemui_lock_keep_notif_tips),
             )
             SwitchPreference(
+                key = Preferences.SystemUI.LockScreen.HIDE_BLE_UNLOCK_TOAST,
+                title = stringResource(R.string.systemui_lock_hide_ble_unlock_toast),
+                summary = stringResource(R.string.systemui_lock_hide_ble_unlock_toast_tips),
+            )
+            SwitchPreference(
                 key = Preferences.SystemUI.LockScreen.DOUBLE_TAP_TO_SLEEP,
                 title = stringResource(R.string.systemui_lock_double_tap),
             )

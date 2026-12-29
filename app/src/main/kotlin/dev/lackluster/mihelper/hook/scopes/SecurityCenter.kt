@@ -8,6 +8,7 @@ import dev.lackluster.mihelper.hook.rules.securitycenter.DisableRiskAppNotificat
 import dev.lackluster.mihelper.hook.rules.securitycenter.HideHomeElement
 import dev.lackluster.mihelper.hook.rules.securitycenter.HideRedDot
 import dev.lackluster.mihelper.hook.rules.securitycenter.LockScore
+import dev.lackluster.mihelper.hook.rules.securitycenter.PasskeySecurityCenterFix
 import dev.lackluster.mihelper.hook.rules.securitycenter.RemoveBubbleSettingsRestriction
 import dev.lackluster.mihelper.hook.rules.securitycenter.RemoveReport
 import dev.lackluster.mihelper.hook.rules.securitycenter.ResourcesUtils
@@ -15,6 +16,7 @@ import dev.lackluster.mihelper.hook.rules.securitycenter.ShowScreenBatteryUsage
 import dev.lackluster.mihelper.hook.rules.securitycenter.SkipSplash
 import dev.lackluster.mihelper.hook.rules.securitycenter.SkipWarning
 import dev.lackluster.mihelper.hook.rules.securitycenter.SystemAppWifiSettings
+import dev.lackluster.mihelper.hook.rules.shared.XiaomiBrowserRedirect
 
 object SecurityCenter : BaseHooker() {
     override val supportsHotReload: Boolean = true
@@ -37,5 +39,7 @@ object SecurityCenter : BaseHooker() {
         attach(SkipSplash)
         attach(HideRedDot)
         attach(HideHomeElement)
+        attach(PasskeySecurityCenterFix)
+        attach(XiaomiBrowserRedirect)
     }
 }

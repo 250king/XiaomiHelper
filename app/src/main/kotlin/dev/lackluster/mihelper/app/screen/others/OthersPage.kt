@@ -121,8 +121,17 @@ private fun OthersPageContent(
         title = stringResource(R.string.page_others)
     ) {
         itemPreferenceGroup(
-            titleRes = R.string.ui_title_others_aiengine,
+            titleRes = R.string.ui_title_others_browser,
             position = ItemPosition.First
+        ) {
+            SwitchPreference(
+                key = Preferences.Browser.REDIRECT_TO_DEFAULT_BROWSER,
+                title = stringResource(R.string.others_browser_redirect),
+                summary = stringResource(R.string.others_browser_redirect_tips),
+            )
+        }
+        itemPreferenceGroup(
+            titleRes = R.string.ui_title_others_aiengine,
         ) {
             SwitchPreference(
                 key = Preferences.AiEngine.OPEN_LINK_WITH_CUSTOM_BROWSER,

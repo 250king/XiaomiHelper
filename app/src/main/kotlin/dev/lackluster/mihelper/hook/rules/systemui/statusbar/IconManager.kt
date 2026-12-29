@@ -134,10 +134,6 @@ object IconManager : BaseHooker() {
             Preferences.SystemUI.StatusBar.IconTuner.LEFT_EXT_BLOCK_LIST,
             Preferences.SystemUI.StatusBar.IconTuner.ICON_POSITION,
             Preferences.SystemUI.StatusBar.IconTuner.ICON_POSITION_VAL,
-            Preferences.SystemUI.StatusBar.StackedMobile.STACKED_MOBILE_ICON,
-            Preferences.SystemUI.StatusBar.StackedMobile.STACKED_MOBILE_TYPE,
-            Preferences.SystemUI.StatusBar.StackedMobile.SINGLE_MOBILE_SIM1,
-            Preferences.SystemUI.StatusBar.StackedMobile.SINGLE_MOBILE_SIM2,
             Preferences.SystemUI.StatusBar.CustomWifi.CUSTOM_WIFI_ICON,
         ).forEach {
             registerDisposeCleanup(
@@ -191,14 +187,8 @@ object IconManager : BaseHooker() {
                 if (oriSlots != null && !allSlots.isNullOrEmpty()) {
                     oriSlots.clear()
                     if (iconPositionAutoReorder) {
-                        val stackedMobileSlots = listOf(
-                            IconSlots.STACKED_MOBILE_TYPE,
-                            IconSlots.STACKED_MOBILE_ICON,
-                            IconSlots.SINGLE_MOBILE_SIM1,
-                            IconSlots.SINGLE_MOBILE_SIM2,
-                        )
                         allSlots.sortedBy {
-                            (it !in statusBarBlockList) || (it in stackedMobileSlots)
+                            it !in statusBarBlockList
                         }
                     } else {
                         allSlots
@@ -549,12 +539,6 @@ object IconManager : BaseHooker() {
 
     private fun handleIcon(key: PreferenceKey<Int>, name: String, statusBarList: MutableList<String>, controlList: MutableList<String>) {
         val overrideValue = when (key) {
-            Preferences.SystemUI.StatusBar.StackedMobile.SINGLE_MOBILE_SIM1,
-            Preferences.SystemUI.StatusBar.StackedMobile.SINGLE_MOBILE_SIM2 -> {
-                val real = key.get()
-                if (real == 0) 4 else real
-            }
-
             Preferences.SystemUI.StatusBar.CustomWifi.CUSTOM_WIFI_ICON -> {
                 val real = key.get()
                 if (real == 0) 1 else real
@@ -647,20 +631,6 @@ object IconManager : BaseHooker() {
                 controlCenterBlockList
             )
         }
-        // CUSTOM_MOBILE
-        mapOf(
-            IconSlots.STACKED_MOBILE_ICON to Preferences.SystemUI.StatusBar.StackedMobile.STACKED_MOBILE_ICON,
-            IconSlots.STACKED_MOBILE_TYPE to Preferences.SystemUI.StatusBar.StackedMobile.STACKED_MOBILE_TYPE,
-            IconSlots.SINGLE_MOBILE_SIM1 to Preferences.SystemUI.StatusBar.StackedMobile.SINGLE_MOBILE_SIM1,
-            IconSlots.SINGLE_MOBILE_SIM2 to Preferences.SystemUI.StatusBar.StackedMobile.SINGLE_MOBILE_SIM2,
-        ).forEach { (slot, key) ->
-            handleIcon(
-                key,
-                slot,
-                statusBarBlockList,
-                controlCenterBlockList
-            )
-        }
         // CUSTOM_WIFI
         handleIcon(
             Preferences.SystemUI.StatusBar.CustomWifi.CUSTOM_WIFI_ICON,
@@ -712,17 +682,6 @@ object IconManager : BaseHooker() {
                 slotsList.add(
                     slotsList.indexOf(IconSlots.ZEN),
                     IconSlots.COMPOUND_ICON_STUB
-                )
-            }
-            if (!slotsList.contains(IconSlots.STACKED_MOBILE_ICON)) {
-                slotsList.addAll(
-                    slotsList.indexOf(IconSlots.MOBILE),
-                    listOf(
-                        IconSlots.STACKED_MOBILE_TYPE,
-                        IconSlots.STACKED_MOBILE_ICON,
-                        IconSlots.SINGLE_MOBILE_SIM1,
-                        IconSlots.SINGLE_MOBILE_SIM2,
-                    )
                 )
             }
             if (!slotsList.contains(IconSlots.CUSTOM_WIFI_SIGNAL)) {
