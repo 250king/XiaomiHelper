@@ -463,8 +463,6 @@
     <string name="module_ui_blur_tint_alpha_light">Прозрачность тонированных цветов в режиме «Светлый»</string>
     <string name="module_ui_split">Адаптивные макеты</string>
     <string name="module_ui_split_tips">На устройствах с большим экраном или при горизонтальной ориентации экрана приложение автоматически переключится на двухпанельную компоновку</string>
-    <string name="others_aiengine_copy_link_island_browser">Откройте скопированный URL-адрес в любом браузере</string>
-    <string name="others_aiengine_copy_link_island_browser_tips">После копирования URL-адреса и нажатия на Dynamic Island его можно открыть в любом браузере (а не только в Xiaomi Browser)</string>
     <string name="others_miai_fuck_aivs">Перенаправить папку AIVS</string>
     <string name="others_miai_fuck_aivs_tips"> Не допускайте создания папки AIVS-SDK в корневом каталоге внешнего накопителя</string>
     <string name="others_miai_hide_watermark">Скрыть водяные знаки «бета» и «AIGC»</string>

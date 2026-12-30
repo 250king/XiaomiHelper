@@ -16,10 +16,6 @@ object Preferences {
         )
     }
 
-    object AiEngine {
-        val OPEN_LINK_WITH_CUSTOM_BROWSER = PreferenceKey("aicr_link_browser", false)
-    }
-
     object App {
         val ENABLE_SPLIT_SCREEN = PreferenceKey("app_disable_split", Device.isPad)
         val HAZE_BLUR = PreferenceKey("app_haze_blur", true)

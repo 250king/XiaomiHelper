@@ -501,9 +501,6 @@
     <string name="security_power_gms_bg_running">Remove restrictions on GMS background running</string>
     <string name="security_power_gms_bg_running_tips">Disguised as an international version of the system, it allows GMS to run in the background, preventing the FCM connection from being interrupted after locking the screen.</string>
     <!-- OthersPage -->
-    <string name="ui_title_others_aiengine" translatable="false">@string/scope_ai_engine</string>
-    <string name="others_aiengine_copy_link_island_browser">Open copied URL with any browser</string>
-    <string name="others_aiengine_copy_link_island_browser_tips">After copying a URL and clicking the Dynamic Island, it can be opened with any browser (instead of only Xiaomi Browser)</string>
     <string name="ui_title_others_miai" translatable="false">@string/scope_mi_ai</string>
     <string name="others_miai_hide_watermark">Hide beta and AIGC watermarks</string>
     <string name="others_miai_fuck_aivs">Redirect AIVS folder</string>

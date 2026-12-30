@@ -131,15 +131,6 @@ private fun OthersPageContent(
             )
         }
         itemPreferenceGroup(
-            titleRes = R.string.ui_title_others_aiengine,
-        ) {
-            SwitchPreference(
-                key = Preferences.AiEngine.OPEN_LINK_WITH_CUSTOM_BROWSER,
-                title = stringResource(R.string.others_aiengine_copy_link_island_browser),
-                summary = stringResource(R.string.others_aiengine_copy_link_island_browser_tips),
-            )
-        }
-        itemPreferenceGroup(
             titleRes = R.string.ui_title_others_miai
         ) {
             SwitchPreference(

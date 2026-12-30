@@ -633,8 +633,6 @@
     <string name="home_gesture_back_haptic_default_tips">在後退手勢開始時震動</string>
     <string name="cleaner_market_disable_customize_icon">停用營銷圖示</string>
     <string name="cleaner_market_disable_customize_icon_tips">停用應用程式商店將桌面應用程式圖示替換為營銷圖示的能力</string>
-    <string name="others_aiengine_copy_link_island_browser">使用任意瀏覽器打開複製的連結</string>
-    <string name="others_aiengine_copy_link_island_browser_tips">複製 URL 並點擊超級島後，可以用任何瀏覽器打開（而非僅限小米瀏覽器）</string>
     <string name="home_gesture_back_haptic">增強後退手勢觸覺回饋</string>
     <string name="about_translate">翻譯</string>
     <string name="about_translate_tips">幫助我們將應用程式翻譯成您的語言</string>

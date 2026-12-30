@@ -74,24 +74,10 @@ object CopyDirectWebsite : BaseHooker() {
         }
     }
 
-    private var customBrowserEnabled = false
-    private var redirectToDefaultBrowser = false
-
-    private fun syncEnabled() {
-        updateSelfState(customBrowserEnabled || redirectToDefaultBrowser)
-    }
-
     override fun onInit() {
         registerDisposeCleanup(
-            Preferences.AiEngine.OPEN_LINK_WITH_CUSTOM_BROWSER.observe {
-                customBrowserEnabled = it
-                syncEnabled()
-            }
-        )
-        registerDisposeCleanup(
             Preferences.Browser.REDIRECT_TO_DEFAULT_BROWSER.observe {
-                redirectToDefaultBrowser = it
-                syncEnabled()
+                updateSelfState(it)
             }
         )
         websiteIntent
