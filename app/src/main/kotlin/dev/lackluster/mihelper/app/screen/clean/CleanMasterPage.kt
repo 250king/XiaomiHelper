@@ -103,6 +103,7 @@ private fun CleanMasterPageContent(
                 Scope.PACKAGE_INSTALLER,
                 Scope.REMOTE_CONTROLLER,
                 Scope.THEMES,
+                Scope.WALLET,
             ).forEach { pkg ->
                 if (isPackageInstalled(context, pkg)) add(pkg)
             }
@@ -376,12 +377,22 @@ private fun CleanMasterPageContent(
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_themes,
             visible = groupVisible(Scope.THEMES),
-            position = ItemPosition.Last
         ) {
             SwitchPreference(
                 key = Preferences.Themes.SKIP_SPLASH,
                 title = stringResource(R.string.cleaner_common_skip_splash),
                 summary = stringResource(R.string.cleaner_common_skip_splash_tips)
+            )
+        }
+        itemPreferenceGroup(
+            titleRes = R.string.ui_title_cleaner_wallet,
+            visible = groupVisible(Scope.WALLET),
+            position = ItemPosition.Last
+        ) {
+            SwitchPreference(
+                key = Preferences.Wallet.OPEN_CARD_PACK,
+                title = stringResource(R.string.cleaner_wallet_open_card_pack),
+                summary = stringResource(R.string.cleaner_wallet_open_card_pack_tips)
             )
         }
     }

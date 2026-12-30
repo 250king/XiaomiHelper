@@ -40,6 +40,7 @@ import dev.lackluster.mihelper.hook.scopes.SystemUIPlugin
 import dev.lackluster.mihelper.hook.scopes.Taplus
 import dev.lackluster.mihelper.hook.scopes.Themes
 import dev.lackluster.mihelper.hook.scopes.Updater
+import dev.lackluster.mihelper.hook.scopes.Wallet
 import dev.lackluster.mihelper.hook.utils.HostExecutor
 import dev.lackluster.mihelper.hook.utils.RemotePreferences
 import dev.lackluster.mihelper.hook.utils.RemotePreferences.get
@@ -184,6 +185,7 @@ class HookEntry : XposedModule() {
         Scope.TAPLUS -> Taplus
         Scope.THEMES -> Themes
         Scope.UPDATER -> Updater
+        Scope.WALLET -> Wallet
         Scope.XUNLEI, Scope.XUNLEI_PAN -> BrowserRedirect
         else -> null
     }

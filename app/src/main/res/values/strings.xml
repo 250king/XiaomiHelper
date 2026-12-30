@@ -54,6 +54,7 @@
     <string name="scope_joyose">Joyose</string>
     <string name="scope_lbe">Permissions</string>
     <string name="scope_market">GetApps</string>
+    <string name="scope_wallet">Xiaomi Wallet</string>
     <string name="scope_mi_ai">Mi AI</string>
     <string name="scope_mi_link">Interconnectivity services</string>
     <string name="scope_mi_mirror">Device interconnectivity services</string>
@@ -411,6 +412,9 @@
     <string name="cleaner_package_custom_install_source">Package name of the install source</string>
     <string name="ui_title_cleaner_remote" translatable="false">@string/scope_remote_controller</string>
     <string name="ui_title_cleaner_themes" translatable="false">@string/scope_themes</string>
+    <string name="ui_title_cleaner_wallet" translatable="false">@string/scope_wallet</string>
+    <string name="cleaner_wallet_open_card_pack">Open card pack on launch</string>
+    <string name="cleaner_wallet_open_card_pack_tips">Skip the Xiaomi Wallet home page and open the system card pack directly to view and add transit cards, access cards, car keys, Mi Pay, and other NFC cards</string>
     <!-- SystemFrameworkPage -->
     <string name="ui_title_android_display">Display</string>
     <string name="android_display_temp_font_scale">Temporary font scale</string>

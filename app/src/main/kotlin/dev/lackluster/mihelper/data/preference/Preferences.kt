@@ -649,4 +649,8 @@ object Preferences {
         val ENABLE_SOTA_UPDATE_FILTER = PreferenceKey("updater_sota_pkg_filter", false)
         val SOTA_UPDATE_FILTER_PACKAGES = PreferenceKey("updater_sota_pkg_filter_list", "com.miui.gallery, com.miui.weather2")
     }
+
+    object Wallet {
+        val OPEN_CARD_PACK = PreferenceKey("wallet_open_card_pack", false)
+    }
 }

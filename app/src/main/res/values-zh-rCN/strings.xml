@@ -114,6 +114,7 @@
     <string name="scope_music">音乐</string>
     <string name="scope_lbe">权限管理服务</string>
     <string name="scope_market">应用商店</string>
+    <string name="scope_wallet">小米钱包</string>
     <string name="scope_screenshot">截屏</string>
     <string name="scope_find_device">查找</string>
     <string name="scope_gallery">相册</string>
@@ -330,6 +331,8 @@
     <string name="home_others_force_color_scheme_minus">负一屏颜色</string>
     <string name="home_others_force_color_scheme_minus_tips">指定负一屏状态栏文本和图标的颜色（忽略壁纸颜色）</string>
     <string name="cleaner_common_ad_blocker">屏蔽广告</string>
+    <string name="cleaner_wallet_open_card_pack">启动时进入卡包</string>
+    <string name="cleaner_wallet_open_card_pack_tips">跳过小米钱包首页，直接打开系统卡包页面；可查看和添加交通卡、门卡、车钥匙和 Mi Pay 等 NFC 卡片</string>
     <string name="cleaner_package_remove_element">禁用多余的功能并移除相关界面</string>
     <string name="android_display_font_scale_200">200 (200%)</string>
     <string name="android_display_rotation_suggestions">旋转建议指示器</string>
