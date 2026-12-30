@@ -88,7 +88,6 @@ private fun CleanMasterPageContent(
     onAction: (CleanMasterUIAction) -> Unit
 ) {
     val context = LocalContext.current
-    val hideUninstalledGroups = rememberPreferenceState(Preferences.CleanMaster.HIDE_UNINSTALLED_GROUPS)
     val installedPackages = remember(context) {
         buildSet {
             listOf(
@@ -110,22 +109,12 @@ private fun CleanMasterPageContent(
         }
     }
     fun groupVisible(vararg packages: String): Boolean {
-        return !hideUninstalledGroups.value || packages.any { it in installedPackages }
+        return packages.any { it in installedPackages }
     }
 
     HyperXPage(
         title = stringResource(R.string.page_cleaner)
     ) {
-        itemPreferenceGroup(
-            titleRes = R.string.common_general,
-            position = ItemPosition.First
-        ) {
-            SwitchPreference(
-                key = Preferences.CleanMaster.HIDE_UNINSTALLED_GROUPS,
-                title = stringResource(R.string.cleaner_hide_uninstalled_groups),
-                summary = stringResource(R.string.cleaner_hide_uninstalled_groups_tips),
-            )
-        }
         itemPreferenceGroup(
             titleRes = R.string.ui_title_cleaner_browser,
             visible = groupVisible(Scope.BROWSER),

@@ -816,8 +816,6 @@
     <string name="android_others_allow_screenshot_tips">忽略 FLAG_SECURE，允许截屏、录屏和投屏</string>
     <string name="android_others_hide_clipboard_access_toast">隐藏读取剪切板提示</string>
     <string name="android_others_hide_clipboard_access_toast_tips">隐藏应用读取剪切板时弹出的系统提示</string>
-    <string name="cleaner_hide_uninstalled_groups">隐藏未安装应用的分组</string>
-    <string name="cleaner_hide_uninstalled_groups_tips">隐藏本机未安装对应应用的设置分组</string>
     <string name="ui_title_security_sim_activate">SIM 卡激活</string>
     <string name="security_sim_activate_disable_roaming">拦截漫游卡短信激活</string>
     <string name="security_sim_activate_disable_roaming_tips">阻止小米 SIM 卡激活服务通过短信自动激活非中国大陆 SIM 卡</string>

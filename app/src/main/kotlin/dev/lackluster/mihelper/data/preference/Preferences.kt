@@ -44,10 +44,6 @@ object Preferences {
         val BLOCK_UPDATE = PreferenceKey("browser_no_update", false)
     }
 
-    object CleanMaster {
-        val HIDE_UNINSTALLED_GROUPS = PreferenceKey("cleaner_hide_uninstalled_groups", true)
-    }
-
     object Download {
         val FUCK_XL = PreferenceKey("download_remove_xl", false)
     }

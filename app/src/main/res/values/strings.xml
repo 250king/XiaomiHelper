@@ -967,8 +967,6 @@
     <string name="android_others_allow_screenshot_tips">Bypass FLAG_SECURE for screenshots, screen recording and mirroring</string>
     <string name="android_others_hide_clipboard_access_toast">Hide clipboard access toast</string>
     <string name="android_others_hide_clipboard_access_toast_tips">Hide the system toast shown when an app reads the clipboard</string>
-    <string name="cleaner_hide_uninstalled_groups">Hide uninstalled app groups</string>
-    <string name="cleaner_hide_uninstalled_groups_tips">Hide setting groups whose corresponding app is not installed</string>
     <string name="ui_title_security_sim_activate">SIM activation</string>
     <string name="security_sim_activate_disable_roaming">Block roaming activation</string>
     <string name="security_sim_activate_disable_roaming_tips">Block Xiaomi SIM activation service from automatically activating non-China mainland SIM cards via SMS</string>
