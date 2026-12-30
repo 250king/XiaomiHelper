@@ -1,6 +1,7 @@
 package dev.lackluster.mihelper.hook.scopes
 
 import dev.lackluster.mihelper.hook.base.BaseHooker
+import dev.lackluster.mihelper.hook.rules.settings.DisableUsbInstallVerifySettings
 import dev.lackluster.mihelper.hook.rules.settings.FontScale
 import dev.lackluster.mihelper.hook.rules.settings.HeaderList
 import dev.lackluster.mihelper.hook.rules.settings.PasskeySettingsFix
@@ -17,6 +18,7 @@ object Settings : BaseHooker() {
         attach(HeaderList)
         attach(QuickPermission)
         attach(PasskeySettingsFix)
+        attach(DisableUsbInstallVerifySettings)
         attach(XiaomiBrowserRedirect)
     }
 }

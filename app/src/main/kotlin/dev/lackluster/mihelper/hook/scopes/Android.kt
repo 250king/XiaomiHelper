@@ -5,6 +5,8 @@ import dev.lackluster.mihelper.hook.nativebridge.NativeHomeBridge
 import dev.lackluster.mihelper.hook.rules.android.AllowMoreFreeform
 import dev.lackluster.mihelper.hook.rules.android.AllowScreenshot
 import dev.lackluster.mihelper.hook.rules.android.DarkModeForAll
+import dev.lackluster.mihelper.hook.rules.android.DisableAppLinkVerification
+import dev.lackluster.mihelper.hook.rules.android.DisableUsbInstallVerify
 import dev.lackluster.mihelper.hook.rules.android.DisableWakePathChecker
 import dev.lackluster.mihelper.hook.rules.android.FontScale
 import dev.lackluster.mihelper.hook.rules.android.HideClipboardAccessToast
@@ -22,6 +24,8 @@ object Android : BaseHooker() {
         attach(AllowMoreFreeform)
         attach(FontScale)
         attach(DisableWakePathChecker)
+        attach(DisableAppLinkVerification)
+        attach(DisableUsbInstallVerify)
         attach(AllowScreenshot)
         attach(HideClipboardAccessToast)
         attach(PasskeySystemFix)

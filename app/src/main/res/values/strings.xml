@@ -451,6 +451,8 @@
     <!-- SecurityCenterPage -->
     <string name="security_security_skip_warning">Skip the wait time on warnings</string>
     <string name="security_security_skip_warning_tips">Skip wait times when using USB debugging, unknown sources, and accessibility.</string>
+    <string name="security_security_disable_usb_install">Disable USB installation restrictions</string>
+    <string name="security_security_disable_usb_install_tips">Skip USB installation verification and confirmation dialogs, bypass USB installation management, and allow direct installation via ADB.</string>
     <string name="security_security_skip_open_app">Chain start management</string>
     <string name="security_security_skip_open_app_tips">Remove the confirmation pop-up containing \"Allow XXX to open XXX\" when opening apps</string>
     <string name="security_security_skip_open_app_default" translatable="false">@string/common_default</string>
@@ -976,6 +978,6 @@
     <string name="security_passkey_fix">Allow choosing passkey manager</string>
     <string name="security_passkey_fix_tips">Allow freely choosing Google Password Manager and other providers instead of forcing Xiaomi Password Manager</string>
     <string name="ui_title_others_browser">Browser</string>
-    <string name="others_browser_redirect">Open links with the default browser</string>
-    <string name="others_browser_redirect_tips">Redirect links from Mi Browser, copied links and third-party apps to the system default browser</string>
+    <string name="others_browser_redirect">Open links with matching apps or the default browser</string>
+    <string name="others_browser_redirect_tips">Open links from Mi Browser, copied links and third-party apps with any installed app declaring support (skipping system link verification), otherwise the system default browser</string>
 </resources>

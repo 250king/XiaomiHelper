@@ -231,6 +231,7 @@ object Preferences {
 
     object SecurityCenter {
         val SKIP_WARNING_DIALOG = PreferenceKey("security_skip_warn", false)
+        val DISABLE_USB_INSTALL_RESTRICT = PreferenceKey("security_disable_usb_install_restrict", false)
         val LINK_START = PreferenceKey("security_link_start", 0)
         val BATTERY_SHOW_SCREEN = PreferenceKey("security_screen_battery", false)
         val BATTERY_SHOW_SYSTEM = PreferenceKey("security_system_battery", false)

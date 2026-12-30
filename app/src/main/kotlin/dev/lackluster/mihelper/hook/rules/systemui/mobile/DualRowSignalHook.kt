@@ -68,6 +68,8 @@ object DualRowSignalHook : BaseHooker() {
         var originalRootVisibility: Int? = null
         var originalRootLayoutWidth: Int? = null
         var hidRootForSecondary = false
+        var secondaryGroup: View? = null
+        var originalSecondaryGroupVisibility: Int? = null
         var originalMobileSignalVisibility: Int? = null
         var originalGroupPadding: IntArray? = null
 
@@ -297,26 +299,30 @@ object DualRowSignalHook : BaseHooker() {
                     runCatching {
                         val drawable = args.getOrNull(0) ?: return@runCatching
                         val imageView = args.getOrNull(2) as? ImageView ?: return@runCatching
-                        val lp = imageView.layoutParams as? ViewGroup.MarginLayoutParams ?: return@runCatching
                         val height = getCachedIntField(drawable, "mHeight", -1)
-                        if (height < 0) return@runCatching
-                        val target = dp2px(imageView.context, 3f) - (height / 2)
-                        if (lp.topMargin != target) {
-                            synchronized(originalTopMargins) {
-                                if (!originalTopMargins.containsKey(imageView)) {
-                                    originalTopMargins[imageView] = lp.topMargin
-                                }
-                            }
-                            appliedTopMarginTargets[imageView] = target
-                            lp.topMargin = target
-                            imageView.layoutParams = lp
-                        }
+                        applyMobileTypeTopMargin(imageView, height)
                     }.onFailure { e(it) { "updateMobileTypeLayoutParams hook failed" } }
                 }
                 result(original)
             }
             true
         }.getOrDefault(false)
+    }
+
+    private fun applyMobileTypeTopMargin(imageView: ImageView, drawableHeight: Int = -1) {
+        val lp = imageView.layoutParams as? ViewGroup.MarginLayoutParams ?: return
+        val height = if (drawableHeight >= 0) drawableHeight else lp.height
+        if (height <= 0) return
+        val target = dp2px(imageView.context, 3f) - (height / 2)
+        if (lp.topMargin == target) return
+        synchronized(originalTopMargins) {
+            if (!originalTopMargins.containsKey(imageView)) {
+                originalTopMargins[imageView] = lp.topMargin
+            }
+        }
+        appliedTopMarginTargets[imageView] = target
+        lp.topMargin = target
+        imageView.layoutParams = lp
     }
 
     private fun hookLegacyDensityFallback() {
@@ -538,6 +544,23 @@ object DualRowSignalHook : BaseHooker() {
                     rootView.layoutParams = lp
                 }
             }
+            // MiuiStatusIconContainer's animation pass may set the secondary root back to
+            // VISIBLE even though its width is zero. Hide its content too so the old signal
+            // icon cannot overflow the zero-width root and draw over following icons.
+            val secondaryGroup = if (idMobileGroup != 0) {
+                rootView.findViewById<View>(idMobileGroup)
+            } else null
+            if (secondaryGroup != null) {
+                if (record.originalSecondaryGroupVisibility == null &&
+                    secondaryGroup.visibility != View.GONE
+                ) {
+                    record.originalSecondaryGroupVisibility = secondaryGroup.visibility
+                }
+                record.secondaryGroup = secondaryGroup
+                if (secondaryGroup.visibility != View.GONE) {
+                    secondaryGroup.visibility = View.GONE
+                }
+            }
             record.hidRootForSecondary = true
             return
         }
@@ -656,6 +679,9 @@ object DualRowSignalHook : BaseHooker() {
             else 0f
         dualContainer.visibility = View.VISIBLE
         mobileSignal.visibility = View.GONE
+        // Re-apply even when the hook is enabled at runtime without a SystemUI restart:
+        // updateMobileTypeLayoutParams only runs on the next telephony bind.
+        record.mobileTypeView?.let { applyMobileTypeTopMargin(it) }
     }
 
     private fun getSlotHeight(context: Context): Int {
@@ -708,6 +734,13 @@ object DualRowSignalHook : BaseHooker() {
             record.hidRootForSecondary = false
             record.originalRootVisibility = null
         }
+        record.secondaryGroup?.let { group ->
+            record.originalSecondaryGroupVisibility?.let { visibility ->
+                if (group.visibility != visibility) group.visibility = visibility
+            }
+        }
+        record.secondaryGroup = null
+        record.originalSecondaryGroupVisibility = null
 
         record.mobileGroup = null
         record.signalContainer = null

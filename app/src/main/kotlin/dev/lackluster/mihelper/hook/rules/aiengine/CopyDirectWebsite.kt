@@ -29,6 +29,7 @@ import com.highcapable.kavaref.condition.type.Modifiers
 import dev.lackluster.mihelper.data.Scope
 import dev.lackluster.mihelper.data.preference.Preferences
 import dev.lackluster.mihelper.hook.base.BaseHooker
+import dev.lackluster.mihelper.hook.rules.shared.LinkTargetResolver
 import dev.lackluster.mihelper.hook.utils.DexKit
 import dev.lackluster.mihelper.hook.utils.RemotePreferences.observe
 import dev.lackluster.mihelper.hook.utils.d
@@ -105,10 +106,16 @@ object CopyDirectWebsite : BaseHooker() {
             val normalizedUrl =
                 if (url.startsWith("http://") || url.startsWith("https://")) url
                 else "https://$url"
+            val uri = normalizedUrl.toUri()
+            val targetPackage = LinkTargetResolver.currentApplication()
+                ?.let { LinkTargetResolver.resolvePreferredPackage(it, uri) }
             result(
-                Intent(Intent.ACTION_VIEW, normalizedUrl.toUri()).apply {
+                Intent(Intent.ACTION_VIEW, uri).apply {
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                    addCategory(Intent.CATEGORY_DEFAULT)
                     putExtra("open_source", "clipboard_open")
+                    if (targetPackage != null) setPackage(targetPackage)
                 }
             )
         }
@@ -138,8 +145,7 @@ object CopyDirectWebsite : BaseHooker() {
                     if (list == null || context == null) {
                         return@hook result(proceed())
                     }
-                    var defaultBrowserPkg: String? = null
-                    var defaultBrowserName: String? = null
+                    val appNames = mutableMapOf<String, String>()
                     newArgs[0] = list.mapNotNull {
                         if (
                             it != null && clzCueData.isInstance(it) &&
@@ -147,20 +153,22 @@ object CopyDirectWebsite : BaseHooker() {
                         ) {
                             val jsonString = metToJson.invoke(it)
                             val updated = jsonString?.let { source ->
-                                val pkg = defaultBrowserPkg
-                                    ?: listOfNotNull(
-                                        defaultBrowserPackage(context),
-                                        Scope.BROWSER
-                                    ).distinct().first().also { it1 ->
-                                        defaultBrowserPkg = it1
-                                    }
-                                val name = defaultBrowserName
-                                    ?: context.packageManager.getApplicationInfo(pkg, 0).let { it1 ->
-                                        context.packageManager.getApplicationLabel(it1).toString().also { it2 ->
-                                            defaultBrowserName = it2
-                                        }
-                                    }
                                 val jsonObject = JSONObject(source)
+                                val copiedUri = LinkTargetResolver.findWebUriInJson(jsonObject)
+                                val pkg = copiedUri
+                                    ?.let { LinkTargetResolver.resolvePreferredPackage(context, it) }
+                                    ?: defaultBrowserPackage(context)
+                                    ?: Scope.BROWSER
+                                val name = appNames.getOrPut(pkg) {
+                                    runCatching {
+                                        context.packageManager.getApplicationInfo(pkg, 0).let {
+                                            context.packageManager.getApplicationLabel(it).toString()
+                                        }
+                                    }.getOrNull()?.takeIf { it.isNotBlank() } ?: pkg
+                                }
+                                if (copiedUri != null) {
+                                    rewriteIntentUris(jsonObject, pkg)
+                                }
                                 val display = jsonObject.getJSONObject("display")
                                 val briefCard = display.getJSONObject("briefCard")
                                 val startIcon = briefCard.getJSONObject("startIcon")
@@ -187,6 +195,37 @@ object CopyDirectWebsite : BaseHooker() {
                         d { "CueData=${it.joinToString{ it1 -> metToJson.invoke(it1).toString() }}" }
                     }
                     result(proceed(newArgs))
+                }
+            }
+        }
+    }
+
+    private fun rewriteIntentUris(value: Any?, pkg: String) {
+        when (value) {
+            is JSONObject -> {
+                val keys = mutableListOf<String>()
+                val iterator = value.keys()
+                while (iterator.hasNext()) keys.add(iterator.next())
+                for (key in keys) {
+                    val item = value.opt(key)
+                    if (item is String && item.trimStart().startsWith("intent:", ignoreCase = true)) {
+                        val intent = runCatching {
+                            Intent.parseUri(item, Intent.URI_INTENT_SCHEME)
+                        }.getOrNull() ?: continue
+                        val scheme = intent.data?.scheme?.lowercase()
+                        if (scheme == "http" || scheme == "https") {
+                            intent.component = null
+                            intent.setPackage(pkg)
+                            value.put(key, intent.toUri(Intent.URI_INTENT_SCHEME))
+                        }
+                    } else if (item is JSONObject || item is JSONArray) {
+                        rewriteIntentUris(item, pkg)
+                    }
+                }
+            }
+            is JSONArray -> {
+                for (index in 0 until value.length()) {
+                    rewriteIntentUris(value.opt(index), pkg)
                 }
             }
         }

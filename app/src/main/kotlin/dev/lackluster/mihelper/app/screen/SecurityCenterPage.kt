@@ -41,6 +41,11 @@ fun SecurityCenterPage() {
                 title = stringResource(R.string.security_security_skip_warning),
                 summary = stringResource(R.string.security_security_skip_warning_tips),
             )
+            SwitchPreference(
+                key = Preferences.SecurityCenter.DISABLE_USB_INSTALL_RESTRICT,
+                title = stringResource(R.string.security_security_disable_usb_install),
+                summary = stringResource(R.string.security_security_disable_usb_install_tips),
+            )
             DropDownPreference(
                 key = Preferences.SecurityCenter.LINK_START,
                 title = stringResource(R.string.security_security_skip_open_app),

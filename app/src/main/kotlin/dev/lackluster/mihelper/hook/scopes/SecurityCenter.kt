@@ -5,6 +5,7 @@ import dev.lackluster.mihelper.hook.rules.securitycenter.AppDetailClickOpen
 import dev.lackluster.mihelper.hook.rules.securitycenter.ChainStart
 import dev.lackluster.mihelper.hook.rules.securitycenter.ClipboardToast
 import dev.lackluster.mihelper.hook.rules.securitycenter.DisableRiskAppNotification
+import dev.lackluster.mihelper.hook.rules.securitycenter.DisableUsbInstallRestrict
 import dev.lackluster.mihelper.hook.rules.securitycenter.HideHomeElement
 import dev.lackluster.mihelper.hook.rules.securitycenter.HideRedDot
 import dev.lackluster.mihelper.hook.rules.securitycenter.LockScore
@@ -28,6 +29,7 @@ object SecurityCenter : BaseHooker() {
         attach(ResourcesUtils)
         attach(ClipboardToast)
         attach(SkipWarning)
+        attach(DisableUsbInstallRestrict)
         attach(ChainStart)
         attach(RemoveBubbleSettingsRestriction)
         attach(DisableRiskAppNotification)

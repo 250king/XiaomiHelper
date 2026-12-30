@@ -309,37 +309,28 @@ object XiaomiBrowserRedirect : BaseHooker() {
     }
 
     private fun buildReplacementIntent(context: Context, source: Intent, uri: Uri): Intent {
-        val defaultBrowser = resolveDefaultBrowser(context)
+        val targetPackage = resolvePreferredPackage(context, uri)
         val webIntent = Intent(Intent.ACTION_VIEW, uri).apply {
             addCategory(Intent.CATEGORY_BROWSABLE)
             addCategory(Intent.CATEGORY_DEFAULT)
             putExtras(source)
             putExtra(EXTRA_REDIRECTED, true)
-            if (defaultBrowser != null) setPackage(defaultBrowser)
+            if (targetPackage != null) setPackage(targetPackage)
         }
-        return (if (defaultBrowser != null) webIntent else Intent.createChooser(webIntent, "Open with")).apply {
+        return (if (targetPackage != null) webIntent else Intent.createChooser(webIntent, "Open with")).apply {
             flags = source.flags
             if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     }
 
-    private fun resolveDefaultBrowser(context: Context): String? {
-        val probe = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.example.com")).apply {
-            addCategory(Intent.CATEGORY_BROWSABLE)
-            addCategory(Intent.CATEGORY_DEFAULT)
-        }
-        return runCatching {
-            context.packageManager.resolveActivity(probe, PackageManager.MATCH_DEFAULT_ONLY)
-                ?.activityInfo
-                ?.takeIf {
-                    it.packageName != "android" &&
-                        it.packageName != "com.android.intentresolver" &&
-                        !it.name.endsWith(".ResolverActivity")
-                }
-                ?.packageName
-                ?.takeIf { !isXiaomiBrowser(it) }
-        }.getOrNull()
-    }
+    private fun resolvePreferredPackage(context: Context, uri: Uri?): String? =
+        LinkTargetResolver.resolvePreferredPackage(context, uri)
+
+    private fun resolveNativeApp(context: Context, uri: Uri?): String? =
+        LinkTargetResolver.resolveNativeApp(context, uri)
+
+    private fun resolveDefaultBrowser(context: Context): String? =
+        LinkTargetResolver.resolveDefaultBrowser(context)
 
     private fun rememberWebUrl(intent: Intent) {
         extractWebUri(intent)?.let { rememberWebUri(it) }
@@ -423,19 +414,8 @@ object XiaomiBrowserRedirect : BaseHooker() {
         return null
     }
 
-    private fun parseWebUri(raw: String?): Uri? {
-        val value = raw?.trim().orEmpty()
-        if (value.isEmpty()) return null
-        val decoded = runCatching { Uri.decode(value) }.getOrDefault(value)
-        val candidate = when {
-            decoded.startsWith("http://", true) || decoded.startsWith("https://", true) -> decoded
-            else -> Regex("""(?i)https?://[^\s\"'<>]+""")
-                .find(decoded)
-                ?.value
-                ?.trimEnd(')', ']', '}', ',', '.', ';')
-        } ?: return null
-        return runCatching { Uri.parse(candidate) }.getOrNull()
-    }
+    private fun parseWebUri(raw: String?): Uri? =
+        LinkTargetResolver.findWebUriInText(raw)
 
     private fun extractWebUriFromValue(
         value: Any?,
@@ -652,14 +632,24 @@ object XiaomiBrowserRedirect : BaseHooker() {
         val focusParams = focusJson?.optJSONObject("param_v2")
         if (!isCopyDirectWebsiteNotification(notification, extras, copyText, focusParams)) return
 
-        val browser = resolveDefaultBrowser(context) ?: return
-        if (isXiaomiBrowser(browser)) return
+        val clickIntent = extractNotificationClickIntent(notification)
+        val focusIntent = focusParams?.optJSONArray("actions")
+            ?.optJSONObject(0)
+            ?.optString("actionIntent")
+            ?.takeIf { it.isNotEmpty() }
+            ?.let { runCatching { Intent.parseUri(it, Intent.URI_INTENT_SCHEME) }.getOrNull() }
+        val targetUri = parseNotificationWebUri(copyText)
+            ?: clickIntent?.let { recoverWebUri(it) }
+            ?: focusIntent?.let { recoverWebUri(it) }
+        val nativeApp = targetUri?.let { resolveNativeApp(context, it) }
+        val targetPackage = nativeApp ?: resolveDefaultBrowser(context) ?: return
+        if (isXiaomiBrowser(targetPackage)) return
         val label = runCatching {
-            val info = context.packageManager.getApplicationInfo(browser, 0)
+            val info = context.packageManager.getApplicationInfo(targetPackage, 0)
             context.packageManager.getApplicationLabel(info).toString()
         }.getOrNull()?.takeIf { it.isNotBlank() } ?: return
 
-        appIcon(context, browser)?.let { icon ->
+        appIcon(context, targetPackage)?.let { icon ->
             extras.putParcelable("miui.appIcon", icon)
             extras.getBundle("miui.focus.pics")?.let { pictures ->
                 pictures.putParcelable("miui.focus.pic_image", icon)
@@ -819,10 +809,12 @@ object XiaomiBrowserRedirect : BaseHooker() {
             !(isWebsiteCue && originalPackage.isNullOrBlank())
         ) return
 
-        val browser = resolveDefaultBrowser(context) ?: return
-        if (isXiaomiBrowser(browser)) return
+        val cueUri = extractWebUriFromValue(cue) ?: recentUrl()
+        val nativeApp = cueUri?.let { resolveNativeApp(context, it) }
+        val targetPackage = nativeApp ?: resolveDefaultBrowser(context) ?: return
+        if (isXiaomiBrowser(targetPackage)) return
         val label = runCatching {
-            val info = context.packageManager.getApplicationInfo(browser, 0)
+            val info = context.packageManager.getApplicationInfo(targetPackage, 0)
             context.packageManager.getApplicationLabel(info).toString()
         }.getOrNull()?.takeIf { it.isNotBlank() } ?: return
 
@@ -832,7 +824,7 @@ object XiaomiBrowserRedirect : BaseHooker() {
             val icon = runCatching {
                 iconField.type
                     .getConstructor(String::class.java, String::class.java)
-                    .newInstance("application", browser)
+                    .newInstance("application", targetPackage)
             }.getOrNull()
             if (icon != null) {
                 runCatching { iconField.set(card, icon) }
@@ -846,7 +838,7 @@ object XiaomiBrowserRedirect : BaseHooker() {
             writeField(textModel, "text", updated)
             if (updated.length != text.length) writeField(textModel, "highlights", null)
         }
-        writeField(display, "targetPackage", browser)
+        writeField(display, "targetPackage", targetPackage)
     }
 
     private fun findField(instance: Any, name: String): Field? {
@@ -912,7 +904,7 @@ object XiaomiBrowserRedirect : BaseHooker() {
         intent.action = Intent.ACTION_VIEW
         intent.data = url
         intent.component = null
-        intent.`package` = resolveDefaultBrowser(context)
+        intent.`package` = resolveNativeApp(context, url) ?: resolveDefaultBrowser(context)
         intent.addCategory(Intent.CATEGORY_BROWSABLE)
         intent.addCategory(Intent.CATEGORY_DEFAULT)
         return true

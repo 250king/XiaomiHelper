@@ -64,6 +64,8 @@
     <string name="scope_security_center_pad">平板管家</string>
     <string name="security_security_skip_warning">跳过警告等待时间</string>
     <string name="security_security_skip_warning_tips">在使用 USB 调试、未知来源和可访问性时，跳过5秒或10秒的等待时间</string>
+    <string name="security_security_disable_usb_install">解除 USB 安装限制</string>
+    <string name="security_security_disable_usb_install_tips">跳过 USB 安装验证与确认弹窗，绕过 USB 安装管理限制，允许通过 ADB 直接安装应用</string>
     <string name="security_security_skip_open_app">链式启动策略</string>
     <string name="security_security_skip_open_app_tips">移除打开应用时包含“XXX 想要打开 XXX”的确认弹窗</string>
     <string name="security_security_skip_open_app_auto_approve">自动批准</string>
@@ -825,6 +827,6 @@
     <string name="security_passkey_fix">允许自由选择 Passkey 管理器</string>
     <string name="security_passkey_fix_tips">允许自由选择 Google Password Manager 等通行密钥管理器，不再强制切换为小米密码管理器</string>
     <string name="ui_title_others_browser">浏览器</string>
-    <string name="others_browser_redirect">使用默认浏览器打开链接</string>
-    <string name="others_browser_redirect_tips">将小米浏览器、复制链接及第三方应用中的链接重定向到系统默认浏览器</string>
+    <string name="others_browser_redirect">使用匹配的应用或默认浏览器打开链接</string>
+    <string name="others_browser_redirect_tips">将小米浏览器、复制链接及第三方应用中的链接优先交给声明支持的应用（跳过系统链接验证），否则使用系统默认浏览器</string>
 </resources>
