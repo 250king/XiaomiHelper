@@ -976,7 +976,7 @@
     <string name="ui_title_security_passkey">Passkeys</string>
     <string name="security_passkey_fix">Allow choosing passkey manager</string>
     <string name="security_passkey_fix_tips">Allow freely choosing Google Password Manager and other providers instead of forcing Xiaomi Password Manager</string>
-    <string name="ui_title_others_browser">Browser</string>
+    <string name="ui_title_others_browser">Xiaomi AI</string>
     <string name="others_browser_redirect">Open links with matching apps or the default browser</string>
     <string name="others_browser_redirect_tips">Open links from Mi Browser, copied links and third-party apps with any installed app declaring support (skipping system link verification), otherwise the system default browser</string>
 </resources>

@@ -825,7 +825,7 @@
     <string name="ui_title_security_passkey">通行密钥</string>
     <string name="security_passkey_fix">允许自由选择 Passkey 管理器</string>
     <string name="security_passkey_fix_tips">允许自由选择 Google Password Manager 等通行密钥管理器，不再强制切换为小米密码管理器</string>
-    <string name="ui_title_others_browser">浏览器</string>
+    <string name="ui_title_others_browser">小米AI</string>
     <string name="others_browser_redirect">使用匹配的应用或默认浏览器打开链接</string>
     <string name="others_browser_redirect_tips">将小米浏览器、复制链接及第三方应用中的链接优先交给声明支持的应用（跳过系统链接验证），否则使用系统默认浏览器</string>
 </resources>
