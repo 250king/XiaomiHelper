@@ -409,6 +409,8 @@
     <string name="security_cleaner_hide_home_rec_tips">隐藏功能网格下方的功能推荐横幅</string>
     <string name="security_cleaner_hide_home_common">隐藏常用功能</string>
     <string name="security_cleaner_hide_home_popular">隐藏大家都在用</string>
+    <string name="security_power_block_cloud_refresh_rate">拒绝云控高刷新率黑名单</string>
+    <string name="security_power_block_cloud_refresh_rate_tips">阻止 PowerKeeper 将云端下发的 60Hz 应用黑名单和视频应用列表写入高刷新率设置，不影响「高刷新率应用」中的手动设置。</string>
     <string name="security_power_block_revert_battery_policy">阻止系统根据白名单修改电池策略</string>
     <string name="security_power_block_battery_whitelist">禁用电池策略白名单</string>
     <string name="security_power_block_battery_whitelist_tips">禁用本地和云端白名单，可能导致系统服务被系统压制造成异常。请谨慎开启！</string>

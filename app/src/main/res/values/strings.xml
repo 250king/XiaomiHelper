@@ -495,6 +495,8 @@
     <string name="security_lbe_clipboard_toast_tips">Using toast allows the element behind the prompt to be clickable</string>
     <string name="ui_title_security_mi_trust_service" translatable="false">@string/scope_mi_trust</string>
     <string name="security_power_unlock_custom_refresh">Unlock Apps using high refresh rate</string>
+    <string name="security_power_block_cloud_refresh_rate">Reject cloud refresh rate blacklist</string>
+    <string name="security_power_block_cloud_refresh_rate_tips">Stops PowerKeeper from applying the cloud-pushed 60Hz app blacklist and video app list to high refresh rate settings. Existing manual settings are kept.</string>
     <string name="security_power_block_revert_battery_policy">Prevent battery policy modification by whitelist</string>
     <string name="security_power_block_battery_whitelist">Disable battery policy whitelist</string>
     <string name="security_power_block_battery_whitelist_tips">Disables both local and cloud whitelists. This may cause system services to be restricted by the system, resulting in unexpected behavior. Enable with caution.</string>

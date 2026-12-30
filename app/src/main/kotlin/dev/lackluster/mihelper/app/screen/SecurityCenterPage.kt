@@ -190,6 +190,11 @@ fun SecurityCenterPage() {
                 title = stringResource(R.string.security_power_unlock_custom_refresh),
             )
             SwitchPreference(
+                key = Preferences.PowerKeeper.BLOCK_CLOUD_REFRESH_RATE,
+                title = stringResource(R.string.security_power_block_cloud_refresh_rate),
+                summary = stringResource(R.string.security_power_block_cloud_refresh_rate_tips),
+            )
+            SwitchPreference(
                 key = Preferences.PowerKeeper.BLOCK_REVERT_BATTERY_POLICY,
                 title = stringResource(R.string.security_power_block_revert_battery_policy),
             )
